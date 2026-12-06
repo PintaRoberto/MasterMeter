@@ -283,9 +283,26 @@
         "y": 160,
         "wires": [
             [
-                "5f8525120374504e"
+                "5f8525120374504e",
+                "d6aa64c1d5e924cb"
             ]
         ]
+    },
+    {
+        "id": "d6aa64c1d5e924cb",
+        "type": "debug",
+        "z": "2d27f5559813d00c",
+        "name": "Debug Mass Flow Rate",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 590,
+        "y": 120,
+        "wires": []
     },
     {
         "id": "58fbb0729c293eb4",
@@ -510,8 +527,8 @@
         "height": 8,
         "className": "",
         "interpolation": "linear",
-        "x": 810,
-        "y": 340,
+        "x": 830,
+        "y": 300,
         "wires": [
             []
         ]

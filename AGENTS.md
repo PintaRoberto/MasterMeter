@@ -16,5 +16,11 @@
 
 ## 3. Convenciones de Edición y Despliegue
 - **Integridad de `flows.json`:** Nunca regenerar ni reordenar todo el archivo `flows.json`. Modificar únicamente los nodos específicos solicitados, preservando exactamente sus `id`, `z` (tab), coordenadas (`x`, `y`) y arreglos de conexiones (`wires`).
-- **Validación post-edición:** Tras cualquier cambio en `flows.json` o `settings.js`, recordar al usuario ejecutar `docker restart nodered` para recargar el runtime en memoria.
+- **Validación post-edición:** Tras cualquier cambio en `flows.json` o `settings.js`, ejecutar el siguiente comando para recargar los flujos en caliente sin interrumpir el servicio:
+  ```bash
+  curl -X POST http://localhost:1880/flows \
+    -H "Content-Type: application/json" \
+    -H "Node-RED-Deployment-Type: reload"
+  ```
+  Esto permite que los cambios se apliquen inmediatamente sin necesidad de reiniciar el contenedor Docker.
 - **Control de versiones:** No modificar ni incluir en commits `flows_cred.json`, `node_modules/` ni archivos `.backup`.
